@@ -303,7 +303,7 @@ $('#draftList').onclick = (e) => {
 
 /* ═════════ 7. 이어하기 카드 ═════════ */
 function renderCards() {
-  const html = S.cards.map((c) => `<div class="ccard"><div class="row between"><h3>${esc(c.title)}</h3><span class="muted">${esc(c.at.slice(5))}</span></div>
+  const html = [...S.cards].sort((a, b) => (a.at < b.at ? 1 : -1)).map((c) => `<div class="ccard"><div class="row between"><h3>${esc(c.title)}</h3><span class="muted">${esc(c.at.slice(5))}</span></div>
     ${c.dir ? `<div class="muted">📁 ${esc(c.dir)}</div>` : ''}
     ${c.decided ? `<div class="k">✔ 정한 것·한 것</div><div class="vv">${esc(c.decided)}</div>` : ''}
     ${c.left ? `<div class="k">⏭ 남은 것</div><div class="vv">${esc(c.left)}</div>` : ''}
