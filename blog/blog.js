@@ -92,7 +92,11 @@ function render() {
       let r; try { r = JSON.parse(t.result); } catch (e) { r = null; }
       if (r && OPEN.has(t.id)) {
         const photos = stageOf(t);
-        inner = `<div class="titles">${r.titles.map((x, i) => `<label><input type="radio" name="tt-${t.id}" value="${i}" ${i ? '' : 'checked'}>${esc(x)}</label>`).join('')}</div>
+        const g = r.gate, k = r.keyword_check || {};
+        inner = (g ? `<div class="row" style="margin-top:4px"><b style="font-size:24px;color:${g.score >= 80 ? 'var(--ok)' : 'var(--warn)'}">${g.score}점</b><span class="muted">${g.type}형 규칙 점수 · 80점 이상 권장</span></div>
+          <details><summary class="muted">점수 내역 (❌ ${g.items.filter((i) => !i.ok).length}개)</summary><ul class="chk">${g.items.map((i) => `<li>${i.ok ? '✅' : '❌'} ${esc(i.name)} <span class="muted">${esc(i.detail)}</span></li>`).join('')}</ul></details>` : '') +
+          (k.trend || k.note || (k.top_titles || []).length ? `<details><summary class="muted">키워드 확인</summary><div style="font-size:14px">${esc(k.trend)}</div>${(k.suggest || []).length ? `<div class="muted">같이 노려볼 키워드: ${k.suggest.map(esc).join(', ')}</div>` : ''}${(k.top_titles || []).length ? `<ol class="chk">${k.top_titles.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${k.note ? `<div class="muted">${esc(k.note)}</div>` : ''}</details>` : '') +
+          `<div class="titles">${r.titles.map((x, i) => `<label><input type="radio" name="tt-${t.id}" value="${i}" ${i ? '' : 'checked'}>${esc(x)}</label>`).join('')}</div>
           <div class="row wrap"><button class="btn sm primary" data-cp="title" data-id="${t.id}">제목 복사</button><button class="btn sm primary" data-cp="body" data-id="${t.id}">본문 복사</button><button class="btn sm" data-cp="tags" data-id="${t.id}">태그 복사</button>
           <a class="btn sm" href="https://blog.naver.com/GoBlogWrite.naver" target="_blank" rel="noopener">네이버 글쓰기 열기</a></div>
           <div class="muted">순서: 제목 붙여넣기 → 본문 붙여넣기 → 📷 자리에 갤러리 사진 넣기 → 태그 → 확인하고 <b>발행은 직접</b>.</div>
