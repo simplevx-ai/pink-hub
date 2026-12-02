@@ -84,7 +84,7 @@ function stageOf(t) { try { return JSON.parse(t.body).photos || []; } catch (e) 
 function bodyHtml(r, photos) {
   // 중복을 뺀 뒤 번호라, 사장님이 올린 순서 번호(photoIndex)로 바꿔 보여 줌
   const label = (n) => { const i = r.photoIndex ? r.photoIndex[n - 1] : n - 1; const p = photos[i]; return `[올린 사진 ${i + 1}번${p ? ' · ' + (STAGES.find((s) => s[0] === p.stage) || ['', ''])[1] : ''}]`; };
-  return r.body.replace(/\[\[사진(\d+)\]\]/g, (m, n) => `<span class="ph">📷 ${label(Number(n))} — 갤러리에서 이 사진 넣기</span>`);
+  return (r.bodyStyled || r.body).replace(/\[\[사진(\d+)\]\]/g, (m, n) => `<span class="ph">📷 ${label(Number(n))} — 갤러리에서 이 사진 넣기</span>`);
 }
 function plain(html) { const d = document.createElement('div'); d.innerHTML = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|h2|h3|tr)>/gi, '\n\n'); return d.textContent.replace(/\n{3,}/g, '\n\n').trim(); }
 function render() {
@@ -126,7 +126,7 @@ $('#list').addEventListener('click', async (e) => {
     if (cp.dataset.cp === 'title') { const i = Number(($(`input[name="tt-${t.id}"]:checked`) || {}).value || 0); await navigator.clipboard.writeText(r.titles[i]); }
     if (cp.dataset.cp === 'tags') await navigator.clipboard.writeText(r.tags.map((x) => '#' + x).join(' '));
     if (cp.dataset.cp === 'body') {
-      const html = r.body.replace(/\[\[사진(\d+)\]\]/g, (m, n) => `<p>[올린 사진 ${r.photoIndex ? r.photoIndex[n - 1] + 1 : n}번]</p>`);
+      const html = (r.bodyStyled || r.body).replace(/\[\[사진(\d+)\]\]/g, (m, n) => `<p>[올린 사진 ${r.photoIndex ? r.photoIndex[n - 1] + 1 : n}번]</p>`);
       const txt = plain(html);
       if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([txt], { type: 'text/plain' }) })]);
       else await navigator.clipboard.writeText(txt);
