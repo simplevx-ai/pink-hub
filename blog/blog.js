@@ -81,7 +81,8 @@ let S = { tasks: [] };
 const OPEN = new Set();
 function stageOf(t) { try { return JSON.parse(t.body).photos || []; } catch (e) { return []; } }
 function bodyHtml(r, photos) {
-  const label = (n) => { const p = photos[n - 1]; return `[사진 ${n}${p ? ' · ' + (STAGES.find((s) => s[0] === p.stage) || ['', ''])[1] : ''}]`; };
+  // 중복을 뺀 뒤 번호라, 사장님이 올린 순서 번호(photoIndex)로 바꿔 보여 줌
+  const label = (n) => { const i = r.photoIndex ? r.photoIndex[n - 1] : n - 1; const p = photos[i]; return `[올린 사진 ${i + 1}번${p ? ' · ' + (STAGES.find((s) => s[0] === p.stage) || ['', ''])[1] : ''}]`; };
   return r.body.replace(/\[\[사진(\d+)\]\]/g, (m, n) => `<span class="ph">📷 ${label(Number(n))} — 갤러리에서 이 사진 넣기</span>`);
 }
 function plain(html) { const d = document.createElement('div'); d.innerHTML = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|h2|h3|tr)>/gi, '\n\n'); return d.textContent.replace(/\n{3,}/g, '\n\n').trim(); }
@@ -95,7 +96,8 @@ function render() {
         const photos = stageOf(t);
         const g = r.gate, k = r.keyword_check || {};
         inner = (g ? `<div class="row" style="margin-top:4px"><b style="font-size:24px;color:${g.score >= 80 ? 'var(--ok)' : 'var(--warn)'}">${g.score}점</b><span class="muted">${g.type}형 규칙 점수 · 80점 이상 권장</span></div>
-          <details><summary class="muted">점수 내역 (❌ ${g.items.filter((i) => !i.ok).length}개)</summary><ul class="chk">${g.items.map((i) => `<li>${i.ok ? '✅' : '❌'} ${esc(i.name)} <span class="muted">${esc(i.detail)}</span></li>`).join('')}</ul></details>` : '') +
+          <details><summary class="muted">점수 내역 (❌ ${g.items.filter((i) => !i.ok).length}개)</summary><ul class="chk">${g.items.map((i) => `<li>${i.ok ? '✅' : '❌'} ${esc(i.name)} <span class="muted">${esc(i.detail)}</span>${i.fix ? `<br><span style="color:var(--warn);font-size:13px">→ ${esc(i.fix)}</span>` : ''}</li>`).join('')}</ul></details>` : '') +
+          (r.dupDropped ? `<div class="muted">같은 사진 ${r.dupDropped}장은 한 장만 썼어요.</div>` : '') +
           (k.trend || k.note || (k.top_titles || []).length ? `<details><summary class="muted">키워드 확인</summary><div style="font-size:14px">${esc(k.trend)}</div>${(k.suggest || []).length ? `<div class="muted">같이 노려볼 키워드: ${k.suggest.map(esc).join(', ')}</div>` : ''}${(k.top_titles || []).length ? `<ol class="chk">${k.top_titles.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${k.note ? `<div class="muted">${esc(k.note)}</div>` : ''}</details>` : '') +
           `<div class="titles">${r.titles.map((x, i) => `<label><input type="radio" name="tt-${t.id}" value="${i}" ${i ? '' : 'checked'}>${esc(x)}</label>`).join('')}</div>
           <div class="row wrap"><button class="btn sm primary" data-cp="title" data-id="${t.id}">제목 복사</button><button class="btn sm primary" data-cp="body" data-id="${t.id}">본문 복사</button><button class="btn sm" data-cp="tags" data-id="${t.id}">태그 복사</button>
@@ -123,7 +125,7 @@ $('#list').addEventListener('click', async (e) => {
     if (cp.dataset.cp === 'title') { const i = Number(($(`input[name="tt-${t.id}"]:checked`) || {}).value || 0); await navigator.clipboard.writeText(r.titles[i]); }
     if (cp.dataset.cp === 'tags') await navigator.clipboard.writeText(r.tags.map((x) => '#' + x).join(' '));
     if (cp.dataset.cp === 'body') {
-      const html = r.body.replace(/\[\[사진(\d+)\]\]/g, (m, n) => `<p>[사진 ${n}]</p>`);
+      const html = r.body.replace(/\[\[사진(\d+)\]\]/g, (m, n) => `<p>[올린 사진 ${r.photoIndex ? r.photoIndex[n - 1] + 1 : n}번]</p>`);
       const txt = plain(html);
       if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([txt], { type: 'text/plain' }) })]);
       else await navigator.clipboard.writeText(txt);
