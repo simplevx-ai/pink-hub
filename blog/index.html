@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b0306e">
+<meta name="robots" content="noindex,nofollow">
+<title>현장 블로그</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.stage{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.stage h3{margin:0 0 6px;font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.thumbs div{position:relative}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.thumbs b{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:6px;padding:1px 5px}
+.thumbs button{position:absolute;right:2px;top:2px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer}
+.pick{display:block;text-align:center;border:2px dashed var(--p);color:var(--p);border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+.pick input{display:none}
+.titles label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:16px;margin:6px 0}
+.titles input{width:auto;margin-top:5px}
+.post{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:16px;line-height:1.75;max-height:70vh;overflow:auto}
+.post h2{font-size:17px;border-left:4px solid var(--p);padding-left:8px;margin:16px 0 8px}
+.post .ph{display:block;background:var(--p2);border-radius:8px;padding:8px;margin:8px 0;font-size:14px;color:var(--p);font-weight:700}
+.post table{border-collapse:collapse;width:100%;font-size:14px}.post td,.post th{border:1px solid var(--line);padding:4px}
+.chk li{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+</head><body>
+<header>
+  <div class="top"><b>📝 현장 블로그</b><a href="../" style="color:#fff;font-size:14px">← 핑크비서 허브</a></div>
+  <nav><button data-t="new" class="on">새 글</button><button data-t="list">만든 글</button></nav>
+</header>
+<main>
+  <div id="stop" class="stop"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="t-new">
+    <div class="card">
+      <h2>① 현장 사진</h2>
+      <div class="muted">찍은 순서대로 고르면 글 안에 [사진 1], [사진 2]… 자리가 생깁니다. 최대 20장.</div>
+      <div id="stages"></div>
+    </div>
+    <div class="card">
+      <h2>② 현장 정보</h2>
+      <div class="row2">
+        <label>주제<select id="topic"><option>방충망</option><option>벽걸이TV</option></select></label>
+        <label>글 유형<select id="type"><option value="auto">자동</option><option value="A">A형 시공후기</option><option value="B">B형 정보</option></select></label>
+      </div>
+      <label>지역 (예: 대구 수성구 범어동)<input id="region"></label>
+      <label>아파트·현장 이름<input id="site"></label>
+      <label>핵심 키워드 (글 1편 = 키워드 1개)<input id="keyword" placeholder="예: 수성구 방충망 교체"></label>
+      <label>대표 코멘트 (이 내용을 중심으로 씁니다)<textarea id="comment" rows="3" placeholder="예: 거실 큰 창 2개 미세망으로 교체, 고양이 때문에 찢어진 상태였음"></textarea></label>
+      <details><summary class="muted">확인된 현장 정보 (적을수록 지어내지 않게 됩니다)</summary>
+        <label>시공일<input id="f-date" type="date"></label>
+        <label>쓴 자재·망 종류<input id="f-material"></label>
+        <label>실제로 한 작업<input id="f-work"></label>
+        <label>하지 않은 작업 (예: 틀은 교체 안 함)<input id="f-excluded"></label>
+        <label>고객이 실제로 한 말<input id="f-quote"></label>
+      </details>
+      <button class="big" id="make">✍️ 글 만들기 (PC Claude)</button>
+      <div class="muted">PC가 켜져 있으면 5분 안에 시작해서 몇 분 걸립니다. 사장님 블로그 작성규칙을 매번 읽고 씁니다. 발행은 하지 않습니다.</div>
+    </div>
+  </section>
+
+  <section id="t-list" hidden>
+    <div id="list"></div>
+  </section>
+</main>
+<script src="blog.js"></script>
+</body></html>
