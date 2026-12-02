@@ -35,30 +35,33 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <section id="t-new">
+    <div class="card" style="border:2px solid var(--p);background:var(--p2)">
+      <label style="color:var(--p);font-weight:700;font-size:16px;margin:0">🔑 키워드 <span class="muted">— 제목 맨 앞에 들어갑니다</span>
+        <input id="keyword" placeholder="예: 수성구 방충망 교체" style="font-size:20px"></label>
+    </div>
     <div class="card">
-      <h2>① 현장 사진</h2>
-      <div class="muted">5장 이상 권장, 최대 20장. 찍힌 내용에 맞는 문단에 자동으로 들어가고, 제목은 지역·아파트 이름·사진 내용으로 자동으로 짓습니다.</div>
+      <h2>📷 현장 사진 <span class="muted">5장 이상 · 자동 배치</span></h2>
       <div id="stages"></div>
     </div>
     <div class="card">
-      <h2>② 현장 정보</h2>
       <div class="row2">
-        <label>주제<select id="topic"><option>방충망</option><option>벽걸이TV</option></select></label>
-        <label>글 유형<select id="type"><option value="auto">자동</option><option value="A">A형 시공후기</option><option value="B">B형 정보</option></select></label>
+        <label>지역<input id="region" placeholder="대구 수성구 범어동"></label>
+        <label>아파트 이름<input id="site" placeholder="범어 OO아파트"></label>
       </div>
-      <label>지역 (예: 대구 수성구 범어동)<input id="region"></label>
-      <label>아파트·현장 이름<input id="site"></label>
-      <label>핵심 키워드 (비우면 자동)<input id="keyword" placeholder="예: 수성구 방충망 교체"></label>
-      <label>대표 코멘트 (이 내용을 중심으로 씁니다)<textarea id="comment" rows="3" placeholder="예: 거실 큰 창 2개 미세망으로 교체, 고양이 때문에 찢어진 상태였음"></textarea></label>
-      <details><summary class="muted">확인된 현장 정보 (적을수록 지어내지 않게 됩니다)</summary>
+      <label>한 줄 메모 (선택)<input id="comment" placeholder="예: 거실 창 2개, 고양이 때문에 찢어짐"></label>
+      <details><summary class="muted">더 적기 (선택)</summary>
+        <div class="row2">
+          <label>주제<select id="topic"><option>방충망</option><option>벽걸이TV</option></select></label>
+          <label>글 유형<select id="type"><option value="A">시공 후기</option><option value="B">정보 글</option></select></label>
+        </div>
         <label>시공일<input id="f-date" type="date"></label>
         <label>쓴 자재·망 종류<input id="f-material"></label>
         <label>실제로 한 작업<input id="f-work"></label>
         <label>하지 않은 작업 (예: 틀은 교체 안 함)<input id="f-excluded"></label>
         <label>고객이 실제로 한 말<input id="f-quote"></label>
       </details>
-      <button class="big" id="make">✍️ 글 만들기 (PC Claude)</button>
-      <div class="muted">PC가 켜져 있으면 5분 안에 시작해서 몇 분 걸립니다. 사장님 블로그 작성규칙을 매번 읽고 씁니다. 발행은 하지 않습니다.</div>
+      <button class="big" id="make">✍️ 후기 글 쓰기 (PC Claude)</button>
+      <div class="muted">PC가 켜져 있으면 몇 분 안에 완성돼요. 발행은 직접 합니다.</div>
     </div>
   </section>
 

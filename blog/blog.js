@@ -56,10 +56,11 @@ $('#stages').addEventListener('click', (e) => { const b = e.target.closest('[dat
 /* ── 입력값 기억 ── */
 const FIELDS = ['topic', 'type', 'region', 'site', 'keyword', 'comment', 'f-date', 'f-material', 'f-work', 'f-excluded', 'f-quote'];
 FIELDS.forEach((id) => { const el = $('#' + id); const v = store('pb_' + id); if (v != null) el.value = v; el.addEventListener('change', () => store('pb_' + id, el.value)); });
+if (!$('#type').value) $('#type').value = 'A'; // 예전 '자동' 값이 남아 있던 경우
 
 $('#make').onclick = async () => {
   const v = (id) => $('#' + id).value.trim();
-  if (!v('region') && !v('keyword')) return toast('지역을 적어 주세요');
+  if (!v('keyword')) { $('#keyword').focus(); return toast('맨 위 키워드 칸을 먼저 적어 주세요'); }
   if (!PH.length && !confirm('사진 없이 글을 만들까요? (B형 정보 글이면 괜찮아요)')) return;
   if (PH.length && PH.length < 5 && !confirm(`사진이 ${PH.length}장이에요. 5장 이상이 좋아요. 그래도 쓸까요?`)) return;
   const order = STAGES.flatMap(([k]) => PH.filter((p) => p.stage === k));

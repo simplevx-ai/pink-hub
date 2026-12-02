@@ -1,5 +1,5 @@
 /* 핑크비서 허브 — 버튼판 · 할 일 · 가사 노트 · 이어하기 카드 · 스킬 만들기 · 오늘의 팁 (폰 화면) */
-const APP_VERSION = '1.2.2';
+const APP_VERSION = '1.3.0';
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 $('#ver').textContent = APP_VERSION;
