@@ -59,14 +59,15 @@ FIELDS.forEach((id) => { const el = $('#' + id); const v = store('pb_' + id); if
 
 $('#make').onclick = async () => {
   const v = (id) => $('#' + id).value.trim();
-  if (!v('keyword')) return toast('핵심 키워드를 적어 주세요');
+  if (!v('region') && !v('keyword')) return toast('지역을 적어 주세요');
   if (!PH.length && !confirm('사진 없이 글을 만들까요? (B형 정보 글이면 괜찮아요)')) return;
+  if (PH.length && PH.length < 5 && !confirm(`사진이 ${PH.length}장이에요. 5장 이상이 좋아요. 그래도 쓸까요?`)) return;
   const order = STAGES.flatMap(([k]) => PH.filter((p) => p.stage === k));
   const job = { topic: v('topic'), type: v('type'), region: v('region'), site: v('site'), keyword: v('keyword'), comment: v('comment'),
     facts: { date: v('f-date'), material: v('f-material'), work: v('f-work'), excluded: v('f-excluded'), quote: v('f-quote') } };
   $('#make').disabled = true; toast(`보내는 중… 사진 ${order.length}장`);
   try {
-    const r = await call('addTask', { id: uid(), kind: 'blog', title: `${v('keyword')}${v('site') ? ' · ' + v('site') : ''}`, body: JSON.stringify(job),
+    const r = await call('addTask', { id: uid(), kind: 'blog', title: [v('keyword') || v('region'), v('site')].filter(Boolean).join(' · '), body: JSON.stringify(job),
       photos: order.map((p) => ({ b64: p.b64, stage: p.stage })) }, 180000);
     if (!r.ok) throw new Error(r.msg);
     S = r; PH.length = 0; drawStages(); toast('✍️ 맡겼어요 — PC가 쓰면 "만든 글"에 나타나요');
